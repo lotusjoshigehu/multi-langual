@@ -1,0 +1,367 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* FULL SCREEN BODY */
+html, body {
+    height: 100%;
+    width: 100%;
+    background: #1f2a36;
+    color: white;
+    overflow: hidden;
+}
+
+/* MAIN LAYOUT */
+.main-container {
+    display: flex;
+    height: 100vh;
+    gap: 15px;
+    padding: 15px;
+
+    padding-left: 100px;    /* sidebar space */
+    padding-right: 250px;
+      
+
+    justify-content: center;   /* ✅ IMPORTANT */
+}
+
+.main-container.full {
+    margin-left: 0;
+    margin-right: 340px;
+    justify-content: center;
+}
+
+.video-section {
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+
+    width: 100%;
+    margin-left: -20px;   /* ✅ now it will actually work */
+    max-width: 900px;
+}
+/* TOGGLE BUTTON */
+#menuToggle {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+
+    background: #0ea5e9;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+
+    z-index: 1000;
+}
+.sidebar {
+    width: 220px;
+    height: 100vh;
+
+    position: fixed;
+    left: 0;
+    top: 0;
+
+    background: #1e293b;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    transition: transform 0.3s ease;
+}
+
+/* HIDDEN STATE */
+.sidebar.closed {
+    transform: translateX(-100%);
+}
+
+
+
+.sidebar button {
+    width: 100%;
+    padding: 12px;
+
+    background: #334155;
+    border: none;
+    border-radius: 10px;
+
+    color: white;
+    cursor: pointer;
+
+    text-align: left;
+    transition: 0.3s;
+}
+
+.sidebar button:hover {
+    background: #00c6ff;
+    color: black;
+}
+/* HIDE EMAIL INPUT */
+#myEmail {
+    display: none;
+}
+
+#videoContainer {
+    width: 100%;
+    height: 80vh;
+
+    background: black;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+}
+/* LEFT → VIDEO */
+.video-box {
+    flex: 3;
+
+    /* REMOVE these */
+    background: none;
+    box-shadow: none;
+    border-radius: 0;
+    margin-top: 0;  
+    padding: 0; /* optional */
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+     
+
+}
+/* RIGHT → TRANSLATOR */
+.voice-box {
+    position: fixed;
+
+    top: 20px;
+    right: 20px;
+
+    width: 380px;        /* 🔥 fixed width */
+    height: calc(100vh - 40px);  /* full height with margin */
+
+    background: #2b3b4c;
+    padding: 20px;
+    border-radius: 15px;
+
+    overflow-y: auto;    /* scroll if content increases */
+
+    box-shadow: 0 0 15px rgba(0,198,255,0.3);
+}
+
+/* HEADINGS */
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #00c6ff;
+}
+
+/* INPUT + SELECT */
+input, select {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    background: #2f3e4e;
+    color: white;
+    margin: 10px;
+}
+
+/* BUTTONS */
+button {
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 12px rgba(0,198,255,0.7);
+}
+
+/* VIDEO AREA */
+
+
+/* REMOTE VIDEO FULL */
+
+
+#remoteVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;   /* or contain if you prefer */
+}
+
+/* LOCAL VIDEO FLOAT */
+#localVideo {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 180px;
+    height: 130px;
+    border-radius: 12px;
+    border: 2px solid #00c6ff;
+    z-index: 10;
+}
+
+/* CALL CONTROLS */
+.call-actions {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.call-actions button {
+    margin: 5px;
+}
+
+.call-status {
+    margin-left: 80px;   /* adjust: 10px / 20px / 30px */
+}
+#callState {
+    margin-left: auto;   /* 🔥 key line */
+    color: #00ffcc;
+    font-size: 14px;
+    margin-right: 340px;
+}
+.call-actions {
+    position: relative;
+    z-index: 2;
+    margin-top: 10px;
+}
+
+/* SUBTITLE */
+#subtitleBox {
+    display: none;
+    position: absolute;
+    bottom: 20px;              /* 👈 distance from bottom */
+    left: 50%;
+    transform: translateX(-50%);  /* 👈 perfect center */
+
+    min-width: 300px;
+    max-width: 70%;
+
+    padding: 10px 20px;
+
+    background: rgba(0,0,0,0.7);
+    color: cyan;
+
+    border-radius: 12px;
+    text-align: center;
+
+    font-size: 16px;
+
+    box-shadow: 0 0 12px rgba(0,198,255,0.6);
+
+    z-index: 10;   /* 👈 stays above video */
+}
+
+#subtitleWrapper {
+    width: 75%;          /* 👈 SAME AS VIDEO */
+    display: flex;
+    justify-content: center; 
+
+}
+
+/* TEXT */
+p {
+    margin-top: 10px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .main-container {
+        flex-direction: column;
+        overflow-y: auto;
+    }
+
+    .video-box, .voice-box {
+        height: auto;
+    }
+
+    #remoteVideo {
+        width: 100%;
+        height: auto;
+    }
+}
+
+#callControls {
+    position: relative;
+    bottom: 1px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 10px;
+
+    display: flex;
+    gap: 12px;
+
+    background: rgba(0, 0, 0, 0.8);
+    padding: 4px 12px;
+
+    border-radius: 5px;   /* rectangle bar */
+    z-index: 100;
+    width: fit-content; 
+}
+
+/* Buttons inside */
+#callControls button {
+    background: #0ea5e9;
+    border: none;
+
+    padding: 10px 18px;
+    border-radius: 6px;   /* 🔥 rectangle shape */
+
+    color: white;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* End button */
+#callControls .end {
+    background: #ef4444;
+}
+
+#callControls button:hover {
+    box-shadow: 0 0 10px #00c6ff;
+}
+
+#incomingUI {
+    position: absolute;   /* ✅ inside video */
+
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    background: rgba(0, 0, 0, 0.7);
+    padding: 20px 30px;
+    border-radius: 15px;
+
+    text-align: center;
+    z-index: 20;
+}
+
+#incomingUI button {
+    margin: 10px;
+    padding: 8px 15px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+#incomingUI button:first-child {
+    background: #22c55e;  /* green */
+}
+
+#incomingUI button:last-child {
+    background: #ef4444;  /* red */
+}
